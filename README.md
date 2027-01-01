@@ -2,7 +2,7 @@
 
 A machine learning dashboard that turns retail transaction data into insights on customers and product demand.
 
-**Live demo:** _Coming soon_
+**Live demo:** (https://customer-demand-prediction-karan.streamlit.app/)
 
 ## Features
 - Business overview: customers, revenue, churn rate and daily sales
