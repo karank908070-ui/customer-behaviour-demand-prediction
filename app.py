@@ -5,6 +5,21 @@ import streamlit as st
 
 st.set_page_config(page_title="Retail Pulse", page_icon="🛍️", layout="wide")
 
+px.defaults.color_discrete_sequence = ["#6366f1", "#ec4899", "#14b8a6", "#f59e0b"]
+px.defaults.template = "plotly_white"
+
+st.markdown("""<style>
+[data-testid="stSidebar"] {background: linear-gradient(180deg, #1e1b4b, #4c1d95);}
+[data-testid="stSidebar"] * {color: #fff;}
+.hero {background: linear-gradient(120deg, #4f46e5, #9333ea, #ec4899); color: #fff;
+       padding: 28px 32px; border-radius: 18px; margin-bottom: 20px;}
+.hero h1 {color: #fff; margin: 0; padding: 0;}
+.hero p {margin: 8px 0 0; opacity: .9;}
+[data-testid="stMetric"] {background: linear-gradient(135deg, #6366f122, #ec489922);
+       border-radius: 14px; border-left: 5px solid #6366f1; transition: transform .2s;}
+[data-testid="stMetric"]:hover {transform: translateY(-4px);}
+</style>""", unsafe_allow_html=True)
+
 
 @st.cache_data
 def load_data():
@@ -27,7 +42,14 @@ def predict(kind, values):
 rfm, demand = load_data()
 st.sidebar.title("🛍️ Retail Pulse")
 page = st.sidebar.radio("Go to", ["Overview", "Customers", "Demand forecast", "Churn and value", "Model results"])
-st.title(page)
+subtitles = {
+    "Overview": "Your retail business at a glance",
+    "Customers": "Who buys, how often and how much",
+    "Demand forecast": "Estimate units needed for each product",
+    "Churn and value": "Check a customer's churn risk and value",
+    "Model results": "How the trained models performed",
+}
+st.markdown(f'<div class="hero"><h1>{page}</h1><p>{subtitles[page]}</p></div>', unsafe_allow_html=True)
 
 if page == "Overview":
     a, b, c, d = st.columns(4)
